@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine’s Day My Love ❤️</title>
+    <!-- Google Fonts for romantic serif and cursive -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Playfair Display', serif; /* Serif for main text */
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            background: linear-gradient(135deg, #ffe6f0 0%, #ffb3ba 100%); /* Soft pink and red gradient */
+            min-height: 100vh;
+        }
+        /* Hero section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero h1 {
+            font-family: 'Dancing Script', cursive; /* Cursive for headings */
+            font-size: 4rem;
+            color: #d63384;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .hero p {
+            font-size: 1.5rem;
+            color: #8b5a2b;
+            margin-bottom: 2rem;
+        }
+        /* Floating hearts animation */
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            color: #ff69b4;
+            animation: float 6s linear infinite;
+        }
+        .heart:nth-child(odd) {
+            animation-delay: -2s;
+        }
+        .heart:nth-child(even) {
+            animation-delay: -4s;
+        }
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        /* Love Letter Section */
+        .love-letter {
+            padding: 4rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        .love-letter.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.25); /* Glassmorphism */
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            border: 1px solid rgba(255,255,255,0.18);
+        }
+        .love-letter h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #d63384;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .love-letter p {
+            font-size: 1.2rem;
+            color: #333;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .surprise-btn {
+            display: block;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #ff69b4, #ffb3ba);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        .surprise-btn:hover {
+            transform: scale(1.05);
+        }
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        .modal-content h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #d63384;
+            margin-bottom: 1rem;
+        }
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            color: #8b5a2b;
+        }
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Mobile responsiveness */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .hero p {
+                font-size: 1.2rem;
+            }
+            .love-letter h2 {
+                font-size: 2rem;
+            }
+            .love-letter p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hearts">
+            <!-- Generate floating hearts dynamically with JS -->
+        </div>
+        <h1>Happy Valentine’s Day, My Love 💕</h1>
+        <p>You make my world brighter every single day.</p>
+    </section>
+
+    <!-- Love Letter Section -->
+    <section class="love-letter" id="love-letter">
+        <div class="card">
+            <h2>My Dearest Love,</h2>
+            <p>
+                You are the most special person in my life, a radiant light that illuminates every corner of my existence. Your smile, your laughter, and your gentle touch make every day feel like a beautiful dream come true. Life without you would be dull and ordinary, but with you, it's a canvas painted with vibrant colors and endless joy. Every moment we share feels magical, like a fairy tale unfolding before our eyes, filled with love, passion, and unbreakable bonds. You are my everything, my heart's desire, and my forever companion.<br><br>
+                Forever yours ❤️
+            </p>
+            <button class="surprise-btn" id="surprise-btn">Click for a Surprise 💝</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>Made with endless love for My Love 💘</p>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="close" id="close-modal">&times;</span>
+            <h3>Surprise!</h3>
+            <p>I love you forever ❤️</p>
+        </div>
+    </div>
+
+    <script>
+        // Generate floating hearts
+        const heartsContainer = document.querySelector('.hearts');
+        for (let i = 0; i < 20; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.textContent = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 4 + 4) + 's'; // Random duration between 4-8s
+            heartsContainer.appendChild(heart);
+        }
+
+        // Fade-in animation on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        });
+        observer.observe(document.querySelector('.love-letter'));
+
+        // Modal functionality
+        const modal = document.getElementById('modal');
+        const btn = document.getElementById('surprise-btn');
+        const close = document.getElementById('close-modal');
+
+        btn.onclick = function() {
+            modal.style.display = 'flex';
+        }
+        close.onclick = function() {
+            modal.style.display = 'none';
+        }
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
